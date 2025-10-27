@@ -1,0 +1,125 @@
+-- Create database
+CREATE DATABASE IF NOT EXISTS askdb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE askdb;
+
+-- Table: admins
+CREATE TABLE IF NOT EXISTS admins (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  username VARCHAR(50) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX (username),
+  INDEX (email)
+);
+
+-- Table: blogs
+CREATE TABLE IF NOT EXISTS blogs (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  title VARCHAR(255) NOT NULL,
+  content TEXT NOT NULL,
+  image VARCHAR(255) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: contact_messages
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: enrollments
+CREATE TABLE IF NOT EXISTS enrollments (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  full_name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  course VARCHAR(50) NOT NULL,
+  start_date DATE NOT NULL,
+  referral VARCHAR(100) DEFAULT NULL,
+  message TEXT DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: newsletter_subscribers
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  email VARCHAR(100) NOT NULL,
+  subscribed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX (email)
+);
+
+-- Table: reviews
+CREATE TABLE IF NOT EXISTS reviews (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  rating INT(11) NOT NULL,
+  project_link VARCHAR(255) DEFAULT NULL,
+  delivery ENUM('before', 'on-time', 'little-late', 'late') NOT NULL,
+  service VARCHAR(100) NOT NULL,
+  message TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: service_cards
+CREATE TABLE IF NOT EXISTS service_cards (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  service VARCHAR(255) DEFAULT NULL,
+  background VARCHAR(255) DEFAULT NULL,
+  title VARCHAR(255) DEFAULT NULL,
+  description TEXT DEFAULT NULL,
+  tags TEXT DEFAULT NULL,
+  link VARCHAR(255) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: service_requests
+CREATE TABLE IF NOT EXISTS service_requests (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  service VARCHAR(100) NOT NULL,
+  budget DECIMAL(10,2) DEFAULT NULL,
+  timeline VARCHAR(50) DEFAULT NULL,
+  description TEXT DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+-- Table: users
+CREATE TABLE IF NOT EXISTS users (
+  id INT(11) NOT NULL AUTO_INCREMENT,
+  first_name VARCHAR(50) NOT NULL,
+  last_name VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  heard_from VARCHAR(100) DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX (email)
+);
+
+CREATE TABLE staff (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    staff_id VARCHAR(50) UNIQUE, -- Unique staff ID for security
+    name VARCHAR(255) NULL,
+    cnic VARCHAR(15) NULL, -- Assuming CNIC format like 12345-1234567-1
+    address TEXT NULL,
+    designation VARCHAR(100) NULL,
+    salary DECIMAL(10, 2) NULL,
+    last_work_experience TEXT NULL,
+    qualification TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

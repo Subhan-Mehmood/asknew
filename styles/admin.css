@@ -1,0 +1,185 @@
+:root {
+    --primary-color: #007bff;
+    --sidebar-bg: #343a40;
+    --sidebar-text: #ffffff;
+    --content-bg: #f8f9fa;
+    --text-color: #333;
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --card-border: rgba(255, 255, 255, 0.2);
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--content-bg);
+    color: var(--text-color);
+    min-height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+.dark-theme {
+    --content-bg: #212529;
+    --text-color: #f8f9fa;
+    --card-bg: rgba(33, 37, 41, 0.8);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+.sidebar {
+    width: 250px;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    padding: 30px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto; /* Enable vertical scrollbar */
+    max-height: 100vh; /* Restrict to viewport height */
+    height: 100%; /* Ensure full height for scrollbar */
+    box-sizing: border-box; /* Prevent padding issues */
+}
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+.sidebar::-webkit-scrollbar-track {
+    background: var(--sidebar-bg);
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--sidebar-text);
+    border-radius: 4px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #495057;
+}
+.sidebar.active {
+    transform: translateX(0);
+}
+.sidebar a {
+    color: var(--sidebar-text);
+    text-decoration: none;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    margin: 5px 10px; /* Adjusted margin for better spacing */
+    font-size: 1rem; /* Default font size */
+    transition: background-color 0.3s;
+}
+.sidebar a:hover, .sidebar a.active {
+    background-color: #495057;
+    color: var(--sidebar-text);
+}
+.sidebar a i {
+    margin-right: 10px;
+}
+.main-content {
+    margin-left: 0;
+    padding: 20px;
+    transition: margin-left 0.3s ease-in-out;
+}
+.sidebar.active + .main-content {
+    margin-left: 250px;
+}
+.toggle-btn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
+    display: none;
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    border: none;
+}
+.card-stats {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card-stats:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.table-responsive {
+    max-height: 500px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+}
+.table th, .table td {
+    vertical-align: middle;
+    font-size: 0.85rem;
+    padding: 8px;
+    color: var(--text-color);
+}
+.chart-container {
+    max-width: 100%;
+    margin: 20px 0;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+}
+.alert {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    color: var(--text-color);
+}
+.edit-form {
+    display: none;
+}
+.edit-form.active {
+    display: table-row;
+}
+.blog-image-preview {
+    max-width: 200px;
+    max-height: 100px;
+    object-fit: cover;
+}
+.theme-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1100;
+}
+@media (max-width: 767.98px) {
+    .toggle-btn {
+        display: block;
+    }
+    .sidebar {
+        width: 0;
+        padding: 0;
+        overflow: hidden;
+        overflow-y: auto;
+        max-height: 100vh;
+        height: 100%;
+    }
+    .sidebar.active {
+        width: 250px;
+        padding: 20px 0;
+    }
+    .main-content {
+        padding: 60px 15px 15px;
+    }
+    .sidebar.active + .main-content {
+        margin-left: 250px;
+    }
+}
+@media (min-width: 768px) {
+    .sidebar {
+        transform: translateX(0);
+        overflow-y: auto;
+        max-height: 100vh;
+        height: 100%; /* Ensure full height for laptops */
+    }
+    .sidebar a {
+        font-size: 1rem; /* Increased text size for laptops */
+    }
+    .main-content {
+        margin-left: 250px;
+    }
+    .toggle-btn {
+        display: none;
+    }
+}
